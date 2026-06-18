@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRO-TERRA // SUSTENTABILIDADE v2.4</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #050a0f;
+  --ice:      #a8e6ff;
+  --cyan:     #00ffff;
+  --mint:     #00ff9f;
+  --sky:      #4fc3f7;
+  --teal:     #00bcd4;
+  --lavender: #b39ddb;
+  --periwinkle:#7986cb;
+  --steel:    #90a4ae;
+  --frost:    #e0f7fa;
+  --neon-b:   #00e5ff;
+  --neon-g:   #69ff47;
+  --neon-p:   #d500f9;
+  --neon-y:   #ffea00;
+  --dark1:    #0a1929;
+  --dark2:    #0d2137;
+  --pixel:    2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ice);
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='0' y='0' width='8' height='8' fill='%2300ffff'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%2300ffff'/%3E%3C/svg%3E") 4 4, auto;
+}
+
+/* ══ SCANLINES ══ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,255,0.015) 2px,
+    rgba(0,255,255,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ══ CRT VIGNETTE ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ══ STAR FIELD BG ══ */
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ══ PIXEL BORDER MIXIN ══ */
+.px-box {
+  border: var(--pixel) solid var(--cyan);
+  box-shadow:
+    0 0 0 var(--pixel) var(--bg),
+    0 0 0 calc(var(--pixel)*2) var(--cyan),
+    0 0 20px rgba(0,255,255,0.3),
+    inset 0 0 20px rgba(0,255,255,0.05);
+  position: relative;
+}
+.px-box::before, .px-box::after {
+  content: '■';
+  position: absolute;
+  font-size: 8px;
+  color: var(--cyan);
+  line-height: 1;
+}
+.px-box::before { top: -5px; left: -5px; }
+.px-box::after  { bottom: -5px; right: -5px; }
+
+/* ══ TICKER ══ */
+.ticker-wrap {
+  background: var(--dark1);
+  border-bottom: 2px solid var(--cyan);
+  border-top: 2px solid var(--neon-g);
+  padding: 6px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 50;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+.ticker-inner span { margin: 0 2rem; }
+.ticker-inner .t-green  { color: var(--neon-g); }
+.ticker-inner .t-cyan   { color: var(--cyan); }
+.ticker-inner .t-purple { color: var(--neon-p); }
+.ticker-inner .t-yellow { color: var(--neon-y); }
+.ticker-inner .t-ice    { color: var(--ice); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ══ NAV ══ */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(5,10,15,0.95);
+  border-bottom: 2px solid var(--teal);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: var(--mint);
+  text-decoration: none;
+  text-shadow: 0 0 10px var(--mint), 0 0 20px var(--mint);
+  letter-spacing: 0.05em;
+  animation: glitch 5s infinite;
+}
+@keyframes glitch {
+  0%,90%,100% { text-shadow: 0 0 10px var(--mint), 0 0 20px var(--mint); transform: none; }
+  92% { transform: translateX(-2px); text-shadow: -2px 0 var(--cyan), 2px 0 var(--neon-p); }
+  94% { transform: translateX(2px);  text-shadow: 2px 0 var(--cyan), -2px 0 var(--neon-p); }
+  96% { transform: none; text-shadow: 0 0 10px var(--mint), 0 0 20px var(--mint); }
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--sky);
+  text-decoration: none;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.15s, text-shadow 0.15s;
+}
+.nav-links a:hover {
+  color: var(--cyan);
+  text-shadow: 0 0 8px var(--cyan);
+}
+.nav-btn {
+  background: transparent !important;
+  border: 2px solid var(--mint) !important;
+  color: var(--mint) !important;
+  padding: 0.3rem 0.9rem;
+  box-shadow: 0 0 8px var(--mint), inset 0 0 8px rgba(0,255,159,0.1);
+  transition: all 0.2s !important;
+}
+.nav-btn:hover {
+  background: var(--mint) !important;
+  color: var(--bg) !important;
+  text-shadow: none !important;
+}
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(0,188,212,0.08) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(0,229,255,0.06) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* pixel grid overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3rem 5rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--neon-g);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: '▶';
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+  line-height: 1.6;
+  color: var(--frost);
+  text-shadow: 0 0 30px rgba(0,255,255,0.4);
+  margin-bottom: 1.5rem;
+}
+.hero h1 .c1 { color: var(--cyan);   text-shadow: 0 0 20px var(--cyan); }
+.hero h1 .c2 { color: var(--mint);   text-shadow: 0 0 20px var(--mint); }
+.hero h1 .c3 { color: var(--lavender); text-shadow: 0 0 20px var(--lavender); }
+
+.hero-sub {
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  color: var(--steel);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  position: relative;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; right: -4px;
+  width: 100%; height: 100%;
+  border: 2px solid currentColor;
+  opacity: 0.3;
+  transition: all 0.15s;
+}
+.btn:hover::after { bottom: -6px; right: -6px; }
+
+.btn-a {
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0,255,255,0.5), 4px 4px 0 var(--teal);
+}
+.btn-a:hover { transform: translate(-2px,-2px); box-shadow: 0 0 30px rgba(0,255,255,0.8), 6px 6px 0 var(--teal); }
+
+.btn-b {
+  background: transparent;
+  color: var(--mint);
+  border: 2px solid var(--mint);
+  box-shadow: 0 0 12px rgba(0,255,159,0.3), 4px 4px 0 rgba(0,255,159,0.2);
+}
+.btn-b:hover { background: rgba(0,255,159,0.1); box-shadow: 0 0 25px rgba(0,255,159,0.6), 6px 6px 0 rgba(0,255,159,0.3); }
+
+/* hero stats */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1rem;
+}
+.stat-px {
+  background: rgba(0,188,212,0.06);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 0.8rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-px::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--mint));
+}
+.stat-n {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  color: var(--neon-g);
+  text-shadow: 0 0 10px var(--neon-g);
+  display: block;
+}
+.stat-l {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--steel);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* hero right — arcade panel */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 3rem 3rem 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.arcade-panel {
+  width: 100%;
+  max-width: 440px;
+  background: var(--dark2);
+  border: 3px solid var(--cyan);
+  box-shadow:
+    0 0 40px rgba(0,255,255,0.2),
+    0 0 80px rgba(0,188,212,0.1),
+    inset 0 0 40px rgba(0,255,255,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-header {
+  background: var(--dark1);
+  border-bottom: 2px solid var(--cyan);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dot { width: 10px; height: 10px; display: inline-block; }
+.d1 { background: var(--neon-g); box-shadow: 0 0 6px var(--neon-g); }
+.d2 { background: var(--neon-y); box-shadow: 0 0 6px var(--neon-y); }
+.d3 { background: var(--neon-p); box-shadow: 0 0 6px var(--neon-p); }
+.panel-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--steel);
+  letter-spacing: 0.15em;
+  margin-left: auto;
+}
+
+.panel-body { padding: 1.5rem; }
+
+.pixel-art-field {
+  width: 100%;
+  height: 180px;
+  background:
+    linear-gradient(180deg, #001a33 0%, #002244 40%, #003355 60%, #004422 100%);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  image-rendering: pixelated;
+}
+/* pixel ground */
+.pixel-art-field::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: repeating-linear-gradient(90deg,
+    #003300 0, #003300 8px,
+    #004400 8px, #004400 16px,
+    #005500 16px, #005500 24px,
+    #003300 24px, #003300 32px
+  );
+  image-rendering: pixelated;
+}
+.field-sun {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 28px;
+  height: 28px;
+  background: var(--neon-y);
+  box-shadow: 0 0 20px var(--neon-y), 0 0 40px rgba(255,234,0,0.3);
+  animation: pulse-sun 2s ease-in-out infinite;
+}
+@keyframes pulse-sun { 0%,100% { box-shadow: 0 0 20px var(--neon-y); } 50% { box-shadow: 0 0 40px var(--neon-y), 0 0 60px rgba(255,234,0,0.4); } }
+.pixel-crop { position: absolute; bottom: 55px; image-rendering: pixelated; }
+.c-a { left: 20px; width: 16px; height: 40px; background: var(--neon-g); box-shadow: 0 0 8px var(--neon-g); animation: sway 3s ease-in-out infinite; }
+.c-b { left: 50px; width: 16px; height: 55px; background: var(--mint); box-shadow: 0 0 8px var(--mint); animation: sway 3.3s ease-in-out infinite 0.2s; }
+.c-c { left: 80px; width: 16px; height: 45px; background: #00ff88; box-shadow: 0 0 8px #00ff88; animation: sway 2.8s ease-in-out infinite 0.5s; }
+.c-d { left: 120px; width: 16px; height: 60px; background: var(--neon-g); animation: sway 3.5s ease-in-out infinite 0.1s; }
+.c-e { left: 150px; width: 16px; height: 42px; background: var(--mint); animation: sway 2.9s ease-in-out infinite 0.7s; }
+.c-f { left: 200px; width: 16px; height: 50px; background: #00ff88; animation: sway 3.1s ease-in-out infinite 0.3s; }
+.c-g { left: 240px; width: 16px; height: 58px; background: var(--neon-g); animation: sway 3.4s ease-in-out infinite 0.9s; }
+.c-h { left: 280px; width: 16px; height: 44px; background: var(--mint); animation: sway 2.7s ease-in-out infinite 0.4s; }
+.c-i { left: 320px; width: 16px; height: 52px; background: #00ff88; animation: sway 3.2s ease-in-out infinite 0.6s; }
+.c-j { left: 360px; width: 16px; height: 46px; background: var(--neon-g); animation: sway 3.0s ease-in-out infinite 0.8s; }
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.9); }
+}
+.field-tractor {
+  position: absolute;
+  bottom: 58px;
+  left: -60px;
+  font-size: 2rem;
+  animation: drive 8s linear infinite;
+  filter: drop-shadow(0 0 8px var(--cyan));
+}
+@keyframes drive { from { left: -60px; } to { left: 110%; } }
+
+/* stat bars in panel */
+.panel-stats { display: flex; flex-direction: column; gap: 0.6rem; }
+.pstat { display: flex; align-items: center; gap: 0.8rem; }
+.pstat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--steel);
+  width: 80px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+.pstat-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.15);
+  overflow: hidden;
+  position: relative;
+}
+.pstat-fill {
+  height: 100%;
+  position: relative;
+  animation: fillBar 2s ease-out forwards;
+  width: 0;
+}
+.pstat-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.1) 4px, rgba(255,255,255,0.1) 5px);
+}
+.f-green  { background: linear-gradient(90deg, #00ff9f, #69ff47); box-shadow: 0 0 8px var(--neon-g); }
+.f-cyan   { background: linear-gradient(90deg, #00bcd4, #00ffff); box-shadow: 0 0 8px var(--cyan); }
+.f-purple { background: linear-gradient(90deg, #7986cb, #d500f9); box-shadow: 0 0 8px var(--neon-p); }
+.f-ice    { background: linear-gradient(90deg, #4fc3f7, #e0f7fa); box-shadow: 0 0 8px var(--sky); }
+.pstat-val {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: var(--frost);
+  width: 42px;
+  text-align: right;
+}
+@keyframes fillBar { to { width: var(--w); } }
+
+/* panel score */
+.panel-score {
+  margin-top: 1rem;
+  padding: 0.7rem;
+  background: rgba(0,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.score-label { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--steel); letter-spacing: 0.1em; }
+.score-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  color: var(--neon-y);
+  text-shadow: 0 0 10px var(--neon-y);
+  animation: scoreCount 3s steps(1) forwards;
+}
+
+/* ══ MARQUEE ══ */
+.marquee-section {
+  background: var(--dark1);
+  border-top: 2px solid var(--neon-p);
+  border-bottom: 2px solid var(--mint);
+  padding: 8px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: ticker 22s linear infinite;
+  white-space: nowrap;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+}
+.marquee-inner span { margin: 0 1.5rem; }
+.m1 { color: var(--cyan); }
+.m2 { color: var(--mint); }
+.m3 { color: var(--lavender); }
+.m4 { color: var(--neon-y); }
+.m5 { color: var(--neon-p); }
+.msep { color: var(--steel); opacity: 0.4; }
+
+/* ══ SECTIONS BASE ══ */
+section {
+  padding: 5rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══ ABOUT ══ */
+.about {
+  background: var(--dark1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  border-top: 2px solid rgba(0,255,255,0.1);
+}
+.about::before {
+  content: 'CAMPO';
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6rem;
+  color: rgba(0,255,255,0.03);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow::before { content: '//'; color: var(--cyan); }
+
+.about-text h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.8;
+  color: var(--frost);
+  margin-bottom: 1.5rem;
+}
+.about-text h2 .hl { color: var(--cyan); text-shadow: 0 0 15px var(--cyan); }
+
+.about-text p {
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  color: var(--steel);
+  line-height: 1.7;
+  margin-bottom: 0.8rem;
+}
+
+.feature-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.7rem;
+  background: rgba(0,229,255,0.04);
+  border-left: 3px solid var(--mint);
+  transition: background 0.2s, border-color 0.2s;
+}
+.feat:nth-child(2) { border-color: var(--cyan); }
+.feat:nth-child(3) { border-color: var(--lavender); }
+.feat:nth-child(4) { border-color: var(--neon-y); }
+.feat:hover { background: rgba(0,229,255,0.08); }
+.feat-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.feat-text { font-family: 'VT323', monospace; font-size: 1.1rem; color: var(--ice); line-height: 1.5; }
+
+/* about right: terminal window */
+.terminal {
+  background: #020c14;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 30px rgba(0,255,255,0.15), inset 0 0 30px rgba(0,255,255,0.02);
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+}
+.term-header {
+  background: var(--dark2);
+  border-bottom: 1px solid var(--cyan);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--steel);
+  letter-spacing: 0.1em;
+}
+.term-body { padding: 1.2rem; font-size: 0.75rem; line-height: 1.9; }
+.term-line { display: block; }
+.term-prompt { color: var(--mint); }
+.term-cmd    { color: var(--frost); }
+.term-out    { color: var(--steel); padding-left: 1rem; }
+.term-val-g  { color: var(--neon-g); }
+.term-val-c  { color: var(--cyan); }
+.term-val-p  { color: var(--lavender); }
+.term-val-y  { color: var(--neon-y); }
+.term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--cyan); animation: blink 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
+
+/* ══ PRODUCTS ══ */
+.products {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0,188,212,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(105,255,71,0.05) 0%, transparent 50%);
+}
+.products::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--cyan) 0%, var(--mint) 20%, var(--lavender) 40%,
+    var(--neon-y) 60%, var(--neon-p) 80%, var(--sky) 100%
+  );
+  box-shadow: 0 0 20px rgba(0,255,255,0.5);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.section-head h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: var(--frost);
+  line-height: 1.7;
+}
+.section-head h2 .hl { color: var(--mint); text-shadow: 0 0 15px var(--mint); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--dark1);
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, var(--cyan), var(--mint)) 1;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.card:nth-child(2) { border-image: linear-gradient(135deg, var(--lavender), var(--neon-p)) 1; }
+.card:nth-child(3) { border-image: linear-gradient(135deg, var(--neon-y), var(--sky)) 1; }
+.card:nth-child(4) { border-image: linear-gradient(135deg, var(--mint), var(--neon-y)) 1; }
+.card:nth-child(5) { border-image: linear-gradient(135deg, var(--neon-p), var(--lavender)) 1; }
+.card:nth-child(6) { border-image: linear-gradient(135deg, var(--sky), var(--cyan)) 1; }
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,255,255,0.03), transparent);
+  pointer-events: none;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 30px rgba(0,255,255,0.2), 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.7) hue-rotate(160deg) brightness(0.8);
+  transition: filter 0.3s;
+}
+.card:hover .card-img { filter: saturate(1.1) hue-rotate(160deg) brightness(1); }
+
+.card-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  padding: 3px 8px;
+  letter-spacing: 0.05em;
+}
+.b-green  { background: var(--neon-g); color: var(--bg); }
+.b-cyan   { background: var(--cyan);   color: var(--bg); }
+.b-purple { background: var(--neon-p); color: var(--bg); }
+
+.card-body { padding: 1rem; }
+.card-cat {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+}
+.card h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: var(--frost);
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+.card p {
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+  color: var(--steel);
+  line-height: 1.5;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid rgba(0,255,255,0.1);
+  background: rgba(0,255,255,0.02);
+}
+.card-price {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: var(--neon-g);
+  text-shadow: 0 0 8px var(--neon-g);
+}
+.card-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+.card-btn:hover {
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* ══ METRICS ══ */
+.metrics {
+  background: var(--dark2);
+  border-top: 1px solid rgba(0,229,255,0.1);
+  border-bottom: 1px solid rgba(0,229,255,0.1);
+}
+.metrics h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: var(--frost);
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+.metrics h2 .hl { color: var(--lavender); text-shadow: 0 0 15px var(--lavender); }
+.metrics-lead {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  color: var(--steel);
+  margin-bottom: 3rem;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+.metric-card {
+  background: rgba(0,229,255,0.04);
+  border: 1px solid rgba(0,229,255,0.15);
+  padding: 1.5rem 1.2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.metric-card:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,255,255,0.1); }
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.metric-card:nth-child(1)::before { background: var(--mint); }
+.metric-card:nth-child(2)::before { background: var(--cyan); }
+.metric-card:nth-child(3)::before { background: var(--lavender); }
+.metric-card:nth-child(4)::before { background: var(--neon-y); }
+.m-icon { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+.m-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: 0.4rem;
+  line-height: 1;
+}
+.metric-card:nth-child(1) .m-num { color: var(--mint); text-shadow: 0 0 12px var(--mint); }
+.metric-card:nth-child(2) .m-num { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+.metric-card:nth-child(3) .m-num { color: var(--lavender); text-shadow: 0 0 12px var(--lavender); }
+.metric-card:nth-child(4) .m-num { color: var(--neon-y); text-shadow: 0 0 12px var(--neon-y); }
+.m-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--steel);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+}
+.m-bar-wrap {
+  margin-top: 1rem;
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.m-bar {
+  height: 100%;
+  animation: fillBar 2s ease-out forwards;
+  width: 0;
+}
+.metric-card:nth-child(1) .m-bar { background: var(--mint); box-shadow: 0 0 6px var(--mint); }
+.metric-card:nth-child(2) .m-bar { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+.metric-card:nth-child(3) .m-bar { background: var(--lavender); box-shadow: 0 0 6px var(--lavender); }
+.metric-card:nth-child(4) .m-bar { background: var(--neon-y); box-shadow: 0 0 6px var(--neon-y); }
+
+/* ══ TESTIMONIALS ══ */
+.testimonials {
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 100%, rgba(0,188,212,0.06) 0%, transparent 60%);
+}
+.testimonials h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  color: var(--frost);
+  text-align: center;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+.testimonials h2 .hl { color: var(--sky); text-shadow: 0 0 15px var(--sky); }
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.tcard {
+  padding: 1.5rem;
+  border: 2px solid;
+  position: relative;
+  background: var(--dark1);
+}
+.tcard:nth-child(1) { border-color: var(--cyan);   box-shadow: 0 0 20px rgba(0,255,255,0.08); }
+.tcard:nth-child(2) { border-color: var(--lavender); box-shadow: 0 0 20px rgba(213,0,249,0.08); margin-top: 2rem; }
+.tcard:nth-child(3) { border-color: var(--mint);   box-shadow: 0 0 20px rgba(0,255,159,0.08); }
+.tcard::before {
+  content: '▓▓';
+  position: absolute;
+  top: -1px; left: 8px;
+  font-size: 0.6rem;
+  padding: 0 4px;
+  background: var(--dark1);
+  letter-spacing: 2px;
+}
+.tcard:nth-child(1)::before { color: var(--cyan); }
+.tcard:nth-child(2)::before { color: var(--lavender); }
+.tcard:nth-child(3)::before { color: var(--mint); }
+.tcard p {
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  color: var(--ice);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.tcard-author {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 0.8rem;
+}
+.avatar {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  flex-shrink: 0;
+}
+.tcard:nth-child(1) .avatar { background: rgba(0,255,255,0.15); border: 1px solid var(--cyan); color: var(--cyan); }
+.tcard:nth-child(2) .avatar { background: rgba(213,0,249,0.15); border: 1px solid var(--lavender); color: var(--lavender); }
+.tcard:nth-child(3) .avatar { background: rgba(0,255,159,0.15); border: 1px solid var(--mint); color: var(--mint); }
+.a-name { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; color: var(--frost); letter-spacing: 0.08em; }
+.a-role { font-family: 'VT323', monospace; font-size: 0.95rem; color: var(--steel); }
+
+/* ══ NEWSLETTER ══ */
+.newsletter {
+  background: var(--dark2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  border-top: 3px solid var(--mint);
+  position: relative;
+  overflow: hidden;
+}
+.newsletter::before {
+  content: '>>>>';
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10rem;
+  color: rgba(0,255,159,0.03);
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+.newsletter h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  color: var(--frost);
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+}
+.newsletter h2 .hl { color: var(--mint); text-shadow: 0 0 15px var(--mint); }
+.newsletter p {
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  color: var(--steel);
+  line-height: 1.6;
+}
+.nl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.nl-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  padding: 3px 10px;
+  border: 1px solid;
+  letter-spacing: 0.05em;
+}
+.nl-tag:nth-child(1) { border-color: var(--cyan);   color: var(--cyan);   background: rgba(0,255,255,0.05); }
+.nl-tag:nth-child(2) { border-color: var(--mint);   color: var(--mint);   background: rgba(0,255,159,0.05); }
+.nl-tag:nth-child(3) { border-color: var(--lavender); color: var(--lavender); background: rgba(213,0,249,0.05); }
+.nl-tag:nth-child(4) { border-color: var(--neon-y); color: var(--neon-y); background: rgba(255,234,0,0.05); }
+
+.nl-form { display: flex; flex-direction: column; gap: 0.7rem; position: relative; z-index: 1; }
+.nl-form input {
+  background: rgba(0,255,255,0.04);
+  border: 1px solid rgba(0,255,255,0.2);
+  padding: 0.8rem 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--frost);
+  outline: none;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nl-form input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0,255,255,0.15);
+}
+.nl-form input::placeholder { color: rgba(144,164,174,0.4); }
+.nl-form button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 1rem;
+  background: var(--mint);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(0,255,159,0.3), 3px 3px 0 rgba(0,188,212,0.5);
+}
+.nl-form button:hover {
+  background: var(--cyan);
+  box-shadow: 0 0 30px rgba(0,255,255,0.5), 3px 3px 0 var(--mint);
+  transform: translate(-1px,-1px);
+}
+
+/* ══ FOOTER ══ */
+footer {
+  background: #020c14;
+  color: var(--steel);
+  padding: 3rem 4rem 1.5rem;
+  border-top: 2px solid rgba(0,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: 'AGROTERRA';
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6rem;
+  color: rgba(0,255,255,0.02);
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+.footer-logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  color: var(--mint);
+  text-shadow: 0 0 10px var(--mint);
+  display: block;
+  margin-bottom: 0.8rem;
+  text-decoration: none;
+}
+.footer-brand p {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: var(--steel);
+  line-height: 1.6;
+  max-width: 240px;
+}
+.footer-col h4 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-col a {
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+  color: rgba(144,164,174,0.5);
+  text-decoration: none;
+  transition: color 0.15s;
+  letter-spacing: 0.03em;
+}
+.footer-col a:hover { color: var(--mint); text-shadow: 0 0 6px var(--mint); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0,255,255,0.06);
+  padding-top: 1.2rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  color: rgba(144,164,174,0.3);
+  letter-spacing: 0.08em;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-bottom a { color: rgba(0,255,255,0.3); text-decoration: none; }
+.footer-bottom a:hover { color: var(--cyan); }
+
+/* ══ PROMO BAR ══ */
+.promo-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--dark1);
+  border-top: 2px solid var(--mint);
+  color: var(--frost);
+  padding: 0.6rem 3rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.promo-bar a { color: var(--mint); text-decoration: underline; }
+.close-promo {
+  position: absolute; right: 1rem;
+  background: none; border: none;
+  color: var(--steel); font-size: 1rem; cursor: pointer;
+  transition: color 0.15s;
+}
+.close-promo:hover { color: var(--cyan); }
+
+/* ══ SIDE LABEL ══ */
+.side-label {
+  position: fixed;
+  right: -34px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  background: var(--mint);
+  color: var(--bg);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  letter-spacing: 0.15em;
+  padding: 4px 14px;
+  z-index: 50;
+  cursor: pointer;
+  transition: right 0.2s;
+  box-shadow: 0 0 12px var(--mint);
+}
+.side-label:hover { right: -28px; }
+
+/* ══ SCROLL REVEAL ══ */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ══ URGENT BANNER (sem timer) ══ */
+.urgency {
+  background: var(--dark1);
+  border-top: 3px solid var(--neon-p);
+  border-bottom: 3px solid var(--cyan);
+  padding: 2.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+.urgency::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(213,0,249,0.04) 0, rgba(213,0,249,0.04) 1px,
+    transparent 1px, transparent 40px
+  );
+  pointer-events: none;
+}
+.urgency h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  color: var(--neon-p);
+  text-shadow: 0 0 20px var(--neon-p);
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+.urgency p {
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  color: var(--steel);
+  max-width: 500px;
+  line-height: 1.5;
+}
+.urgency .btn-a { flex-shrink: 0; }
+
+
+/* ══ MINI GAME ══ */
+.game-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.game-modal.active { display: flex; }
+
+.game-box {
+  background: var(--dark1);
+  border: 3px solid var(--cyan);
+  padding: 1.5rem;
+  box-shadow: 0 0 40px rgba(0,255,255,0.3);
+  text-align: center;
+}
+
+.game-box h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: var(--mint);
+  margin-bottom: 1rem;
+}
+
+#snakeGame {
+  border: 3px solid var(--mint);
+  background: #001018;
+  image-rendering: pixelated;
+}
+
+.game-info {
+  margin-top: 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyan);
+}
+
+.close-game {
+  margin-top: 1rem;
+  background: var(--neon-p);
+  color: white;
+  border: none;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+}
+
+
+.info-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+}
+
+.info-modal.active {
+  display: flex;
+}
+
+.info-box {
+  width: 90%;
+  max-width: 650px;
+  background: var(--dark1);
+  border: 3px solid var(--cyan);
+  padding: 2rem;
+  color: var(--ice);
+  box-shadow: 0 0 40px rgba(0,255,255,0.25);
+}
+
+.info-box h3 {
+  font-family: 'Press Start 2P', monospace;
+  color: var(--mint);
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.info-box p {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.close-info {
+  background: var(--cyan);
+  color: var(--bg);
+  border: none;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 900px) {
+  section { padding: 3rem 1.5rem; }
+  .hero, .about, .newsletter { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .products-grid, .metrics-grid, .t-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- STAR FIELD -->
+<canvas id="stars"></canvas>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="t-green">▶ SOJA: R$156,40/SC</span>
+    <span class="msep">░</span>
+    <span class="t-cyan">MILHO: R$72,80/SC</span>
+    <span class="msep">░</span>
+    <span class="t-purple">CAFÉ: R$1.840/SC</span>
+    <span class="msep">░</span>
+    <span class="t-yellow">CARBONO: US$28/tCO₂</span>
+    <span class="msep">░</span>
+    <span class="t-ice">IRRIGAÇÃO INTELIGENTE ATIVA</span>
+    <span class="msep">░</span>
+    <span class="t-green">SAFRA 2025: +18% VS 2024</span>
+    <span class="msep">░</span>
+    <span class="t-cyan">CERTIFICAÇÃO ORGÂNICA APROVADA</span>
+    <span class="msep">░</span>
+    <span class="t-purple">RADAR CLIMÁTICO: CHUVA EM 72H</span>
+    <span class="msep">░</span>
+    <span class="t-yellow">NOVO: ILPF REGENERATIVO v3.0</span>
+    <span class="msep">░</span>
+    <span class="t-green">▶ SOJA: R$156,40/SC</span>
+    <span class="msep">░</span>
+    <span class="t-cyan">MILHO: R$72,80/SC</span>
+    <span class="msep">░</span>
+    <span class="t-purple">CAFÉ: R$1.840/SC</span>
+    <span class="msep">░</span>
+    <span class="t-yellow">CARBONO: US$28/tCO₂</span>
+    <span class="msep">░</span>
+    <span class="t-ice">IRRIGAÇÃO INTELIGENTE ATIVA</span>
+    <span class="msep">░</span>
+    <span class="t-green">SAFRA 2025: +18% VS 2024</span>
+    <span class="msep">░</span>
+    <span class="t-cyan">CERTIFICAÇÃO ORGÂNICA APROVADA</span>
+    <span class="msep">░</span>
+    <span class="t-purple">RADAR CLIMÁTICO: CHUVA EM 72H</span>
+    <span class="msep">░</span>
+    <span class="t-yellow">NOVO: ILPF REGENERATIVO v3.0</span>
+    <span class="msep">░</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">🌾 AGRO-TERRA</a>
+  <ul class="nav-links">
+    <li><a href="#">PRODUTOS</a></li>
+    <li><a href="#">SUSTENT.</a></li>
+    <li><a href="#">MERCADO</a></li>
+    <li><a href="#">TECH</a></li>
+    <li><a href="#">SOBRE</a></li>
+    <li><a href="#" class="nav-btn">[ START ]</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">AGRONEGÓCIO SUSTENTÁVEL // INICIANDO...</div>
+    <h1>
+      <span class="c1">CULTIVA</span><br>
+      <span class="c2">O FUTURO</span><br>
+      <span class="c3">COM PIXEL</span>
+    </h1>
+    <p class="hero-sub">
+      Tecnologia de precisão aplicada ao campo brasileiro. Do solo digital à mesa real — rastreabilidade, sustentabilidade e lucro sem escolher um.
+    </p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-a" id="startJourneyBtn">▶ INICIAR JORNADA</a>
+      <a href="#" class="btn btn-b">◈ VER RELATÓRIO ESG</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-px">
+        <span class="stat-n">12M</span>
+        <span class="stat-l">Hectares</span>
+      </div>
+      <div class="stat-px">
+        <span class="stat-n">340+</span>
+        <span class="stat-l">Parceiros</span>
+      </div>
+      <div class="stat-px">
+        <span class="stat-n">87%</span>
+        <span class="stat-l">-CO₂</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="arcade-panel">
+      <div class="panel-header">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+        <span class="panel-title">CAMPO.EXE — NÍVEL 47</span>
+      </div>
+      <div class="panel-body">
+        <div class="pixel-art-field">
+          <div class="field-sun"></div>
+          <div class="pixel-crop c-a"></div>
+          <div class="pixel-crop c-b"></div>
+          <div class="pixel-crop c-c"></div>
+          <div class="pixel-crop c-d"></div>
+          <div class="pixel-crop c-e"></div>
+          <div class="pixel-crop c-f"></div>
+          <div class="pixel-crop c-g"></div>
+          <div class="pixel-crop c-h"></div>
+          <div class="pixel-crop c-i"></div>
+          <div class="pixel-crop c-j"></div>
+          <div class="field-tractor">🚜</div>
+        </div>
+        <div class="panel-stats">
+          <div class="pstat">
+            <span class="pstat-label">AGUA</span>
+            <div class="pstat-bar"><div class="pstat-fill f-cyan" style="--w:62%"></div></div>
+            <span class="pstat-val">-62%</span>
+          </div>
+          <div class="pstat">
+            <span class="pstat-label">SOLO</span>
+            <div class="pstat-bar"><div class="pstat-fill f-green" style="--w:89%"></div></div>
+            <span class="pstat-val">89</span>
+          </div>
+          <div class="pstat">
+            <span class="pstat-label">CO₂</span>
+            <div class="pstat-bar"><div class="pstat-fill f-purple" style="--w:87%"></div></div>
+            <span class="pstat-val">-87%</span>
+          </div>
+          <div class="pstat">
+            <span class="pstat-label">ENERGIA</span>
+            <div class="pstat-bar"><div class="pstat-fill f-ice" style="--w:100%"></div></div>
+            <span class="pstat-val">100%</span>
+          </div>
+        </div>
+        <div class="panel-score">
+          <span class="score-label">PONTUAÇÃO ESG</span>
+          <span class="score-num">9.847.320</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-inner">
+    <span class="m1">█ AGRONEGÓCIO SUSTENTÁVEL</span>
+    <span class="msep">░░</span>
+    <span class="m2">PECUÁRIA REGENERATIVA</span>
+    <span class="msep">░░</span>
+    <span class="m3">AGRICULTURA DE PRECISÃO</span>
+    <span class="msep">░░</span>
+    <span class="m4">BLOCKCHAIN RASTREÁVEL</span>
+    <span class="msep">░░</span>
+    <span class="m5">ENERGIA SOLAR</span>
+    <span class="msep">░░</span>
+    <span class="m1">BIOECONOMIA</span>
+    <span class="msep">░░</span>
+    <span class="m2">SOLO VIVO</span>
+    <span class="msep">░░</span>
+    <span class="m3">CRÉDITO CARBONO</span>
+    <span class="msep">░░</span>
+    <span class="m1">█ AGRONEGÓCIO SUSTENTÁVEL</span>
+    <span class="msep">░░</span>
+    <span class="m2">PECUÁRIA REGENERATIVA</span>
+    <span class="msep">░░</span>
+    <span class="m3">AGRICULTURA DE PRECISÃO</span>
+    <span class="msep">░░</span>
+    <span class="m4">BLOCKCHAIN RASTREÁVEL</span>
+    <span class="msep">░░</span>
+    <span class="m5">ENERGIA SOLAR</span>
+    <span class="msep">░░</span>
+    <span class="m1">BIOECONOMIA</span>
+    <span class="msep">░░</span>
+    <span class="m2">SOLO VIVO</span>
+    <span class="msep">░░</span>
+    <span class="m3">CRÉDITO CARBONO</span>
+    <span class="msep">░░</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-text reveal">
+    <div class="eyebrow">NOSSA HISTÓRIA</div>
+    <h2>40 ANOS<br><span class="hl">ENRAIZADOS</span><br>NA TERRA</h2>
+    <p>Nascemos do cerrado e crescemos para o mundo. Pioneiros em unir produtividade máxima com responsabilidade ambiental — provando que lucro e natureza não são opostos.</p>
+    <p>Nossa metodologia proprietária de manejo integrado reduz insumos químicos em até 62%, preserva biodiversidade local e garante rentabilidade superior ao produtor.</p>
+    <div class="feature-list">
+      <div class="feat"><span class="feat-icon">🌍</span><span class="feat-text">Certificação internacional — Rainforest Alliance & LEED AgriGold</span></div>
+      <div class="feat"><span class="feat-icon">📡</span><span class="feat-text">Monitoramento por satélite em tempo real de todas as propriedades</span></div>
+      <div class="feat"><span class="feat-icon">🧬</span><span class="feat-text">Biofortificação de sementes adaptadas ao clima regional</span></div>
+      <div class="feat"><span class="feat-icon">⚡</span><span class="feat-text">100% de energia renovável nas nossas instalações desde 2022</span></div>
+    </div>
+  </div>
+
+  <div class="terminal reveal">
+    <div class="term-header">
+      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <span style="margin-left:auto">SISTEMA_AGROTERRA v2.4.1</span>
+    </div>
+    <div class="term-body">
+      <span class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">./status --campo --esg</span></span>
+      <span class="term-line term-out">Conectando ao satélite... <span class="term-val-g">OK</span></span>
+      <span class="term-line term-out">Lendo sensores de solo... <span class="term-val-g">ATIVO</span></span>
+      <span class="term-line">&nbsp;</span>
+      <span class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">./relatorio --2025</span></span>
+      <span class="term-line term-out">Hectares geridos: <span class="term-val-c">12.000.000</span></span>
+      <span class="term-line term-out">Produtores parceiros: <span class="term-val-c">342</span></span>
+      <span class="term-line term-out">CO₂ sequestrado: <span class="term-val-g">87.430 t/ano</span></span>
+      <span class="term-line term-out">Árvores plantadas: <span class="term-val-g">2.4M</span></span>
+      <span class="term-line term-out">Redução hídrica: <span class="term-val-p">-62%</span></span>
+      <span class="term-line term-out">Score ESG 2025: <span class="term-val-y">AA+</span></span>
+      <span class="term-line">&nbsp;</span>
+      <span class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">./proximo-passo<span class="term-cursor"></span></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">PORTFÓLIO</div>
+      <h2>SOLUÇÕES QUE<br><span class="hl">RENDEM & REGENERAM</span></h2>
+    </div>
+    <a href="#" class="btn btn-a">VER TODOS ▶</a>
+  </div>
+
+ 
+  <div class="feature-list" style="margin-bottom:2rem;">
+    <div class="feat"><span class="feat-icon">🌱</span><span class="feat-text"><strong>Solo Inteligente:</strong> Sensores detectam nutrientes e evitam desperdício de fertilizantes.</span></div>
+    <div class="feat"><span class="feat-icon">💧</span><span class="feat-text"><strong>Irrigação Sustentável:</strong> Economia de até 62% de água com monitoramento em tempo real.</span></div>
+    <div class="feat"><span class="feat-icon">☀️</span><span class="feat-text"><strong>Energia Renovável:</strong> Fazendas abastecidas com energia solar e biomassa limpa.</span></div>
+  </div>
+
+  <div class="products-grid">
+    <div class="card reveal">
+      <span class="card-badge b-green">DESTAQUE</span>
+      <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500&q=80" alt="Soja" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// GRÃOS & COMMODITIES</div>
+        <h3>SOJA SUSTENTÁVEL PREMIUM</h3>
+        <p>Variedades para máximo rendimento com mínimo impacto hídrico. Rastreabilidade completa do plantio à exportação.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">R$156/SC</span>
+        <button class="card-btn" data-info="Produção sustentável com menor uso de água, monitoramento climático e rastreabilidade completa até a exportação.">▶ INFO</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-badge b-purple">ESPECIAL</span>
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=500&q=80" alt="Café" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// CAFÉS ESPECIAIS</div>
+        <h3>CAFÉ CERRADO BIODINÂMICO</h3>
+        <p>Colheita seletiva manual, secagem ao sol. Pontuação SCA acima de 87pts. Exportação para Europa e Japão.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">R$1.840/SC</span>
+        <button class="card-btn" data-info="Café especial cultivado com práticas biodinâmicas e colheita seletiva manual para máxima qualidade.">▶ INFO</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-badge b-cyan">NOVO</span>
+      <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=500&q=80" alt="Tech" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// AGRITECH</div>
+        <h3>SOLOVIVO™ IOT PLATFORM</h3>
+        <p>Sensores em campo com análise de umidade, pH e nutrientes em real time. Dashboard com recomendação de IA.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">SOB CONSULTA</span>
+        <button class="card-btn">▶ DEMO</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80" alt="Pecuária" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// PECUÁRIA REGENERATIVA</div>
+        <h3>PASTAGEM INTEGRADA ILPF</h3>
+        <p>Sistema Lavoura-Pecuária-Floresta com +40% de produtividade e sequestro ativo de carbono certificado.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">R$2.400/HA</span>
+        <button class="card-btn" data-info="Plataforma inteligente com sensores IoT, IA e análise em tempo real do solo e irrigação.">▶ INFO</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80" alt="Orgânicos" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// INSUMOS ORGÂNICOS</div>
+        <h3>BIOFERTILIZANTE TERRAVIVA</h3>
+        <p>Biossólidos e microorganismos benéficos. Substitui 70% dos fertilizantes sintéticos com desempenho equivalente.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">R$380/T</span>
+        <button class="card-btn">▶ AMOSTRA</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-badge b-green">ESG</span>
+      <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=500&q=80" alt="Carbono" class="card-img">
+      <div class="card-body">
+        <div class="card-cat">// MERCADO DE CARBONO</div>
+        <h3>CRÉDITOS REDD+ VERIFICADOS</h3>
+        <p>Monetize a preservação nativa. Projetos auditados pela Verra e Gold Standard com preço acima da média.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">US$28/TCO₂</span>
+        <button class="card-btn">▶ CALCULAR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urgency">
+  <div>
+    <h3>⚡ FEIRA AGROTERRA 2025 — INSCRIÇÕES ABERTAS</h3>
+    <p>Maior evento de agronegócio sustentável do Sul do Brasil. 3 dias, 200 expositores, palestras com líderes globais do setor. Vagas limitadas — garanta já!</p>
+  </div>
+  <a href="#" class="btn btn-a">GARANTIR VAGA ▶</a>
+</div>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="eyebrow reveal">IMPACTO & ESG</div>
+  <h2 class="reveal">NÚMEROS QUE<br><span class="hl">PROVAM TUDO</span></h2>
+  <p class="metrics-lead reveal">// Relatório auditado externamente — GRI Standards & SASB 2025</p>
+  <div class="metrics-grid">
+    <div class="metric-card reveal">
+      <span class="m-icon">💧</span>
+      <span class="m-num">-62%</span>
+      <span class="m-label">USO DE ÁGUA/HECTARE</span>
+      <div class="m-bar-wrap"><div class="m-bar" style="--w:62%"></div></div>
+    </div>
+    <div class="metric-card reveal">
+      <span class="m-icon">🌫️</span>
+      <span class="m-num">87K</span>
+      <span class="m-label">tCO₂ SEQUESTRADO/ANO</span>
+      <div class="m-bar-wrap"><div class="m-bar" style="--w:87%"></div></div>
+    </div>
+    <div class="metric-card reveal">
+      <span class="m-icon">🌳</span>
+      <span class="m-num">2.4M</span>
+      <span class="m-label">ÁRVORES PLANTADAS</span>
+      <div class="m-bar-wrap"><div class="m-bar" style="--w:74%"></div></div>
+    </div>
+    <div class="metric-card reveal">
+      <span class="m-icon">⚡</span>
+      <span class="m-num">100%</span>
+      <span class="m-label">ENERGIA RENOVÁVEL</span>
+      <div class="m-bar-wrap"><div class="m-bar" style="--w:100%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="eyebrow reveal" style="justify-content:center;max-width:220px;margin:0 auto 0.5rem">DEPOIMENTOS</div>
+  <h2 class="reveal">O QUE DIZEM OS<br><span class="hl">PRODUTORES</span></h2>
+  <div class="t-grid">
+    <div class="tcard reveal">
+      <p>Adotamos o sistema da AgroTerra há três anos e nossa produtividade cresceu 38% enquanto reduzimos o uso de defensivos à metade. Resultado que eu precisei ver para acreditar.</p>
+      <div class="tcard-author">
+        <div class="avatar">MR</div>
+        <div><div class="a-name">MARCOS RODRIGUES</div><div class="a-role">Produtor de Soja — MT</div></div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p>Os créditos de carbono viabilizaram a ampliação da nossa reserva legal sem impactar o caixa. A plataforma é simples e o suporte é excepcional. Recomendo a qualquer produtor sério.</p>
+      <div class="tcard-author">
+        <div class="avatar">AC</div>
+        <div><div class="a-name">ANA CLARA FERREIRA</div><div class="a-role">Cafeicultora — MG</div></div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p>O SoloVivo™ mudou a forma como enxergo minha terra. Com os dados em tempo real, economizei mais de R$ 120 mil em insumos na safra passada. Tecnologia que faz sentido no campo.</p>
+      <div class="tcard-author">
+        <div class="avatar">RP</div>
+        <div><div class="a-name">ROBERTO PAIVA</div><div class="a-role">Granjeiro — RS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="reveal">
+    <div class="eyebrow">FIQUE POR DENTRO</div>
+    <h2>ANÁLISES DO<br><span class="hl">MERCADO AGRÍCOLA</span><br>TODA SEMANA</h2>
+    <p>Cotações, relatórios climáticos, tendências ESG e oportunidades — direto no seu email. Grátis.</p>
+    <div class="nl-tags">
+      <span class="nl-tag">🌾 COTAÇÕES</span>
+      <span class="nl-tag">📊 MERCADO</span>
+      <span class="nl-tag">🌍 ESG</span>
+      <span class="nl-tag">💡 MANEJO</span>
+    </div>
+  </div>
+  <div class="nl-form reveal">
+    <input type="text" placeholder="NOME_COMPLETO">
+    <input type="email" placeholder="EMAIL@DOMINIO.COM">
+    <input type="text" placeholder="ESTADO (EX: PR, SP, MT)">
+    <button type="button">▶ SUBSCREVER NEWSLETTER</button>
+    <small style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:rgba(144,164,174,0.4);letter-spacing:0.05em">// SEM SPAM. 12.400+ ASSINANTES ATIVOS.</small>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">🌾 AGRO-TERRA</a>
+      <p>Do cerrado ao mundo — cultivando um agronegócio que respeita a terra, gera riqueza e constrói o futuro digital do campo.</p>
+    </div>
+    <div class="footer-col">
+      <h4>// SOLUÇÕES</h4>
+      <ul>
+        <li><a href="#">Grãos & Commodities</a></li>
+        <li><a href="#">Cafés Especiais</a></li>
+        <li><a href="#">Agritech</a></li>
+        <li><a href="#">Pecuária Regenerativa</a></li>
+        <li><a href="#">Crédito de Carbono</a></li>
+        <li><a href="#">Insumos Orgânicos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// EMPRESA</h4>
+      <ul>
+        <li><a href="#">Nossa História</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Certificações</a></li>
+        <li><a href="#">Relatório ESG 2024</a></li>
+        <li><a href="#">Imprensa</a></li>
+        <li><a href="#">Trabalhe Conosco</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// CONTATO</h4>
+      <ul>
+        <li><a href="#">📍 Curitiba, PR</a></li>
+        <li><a href="#">📞 (41) 3000-0000</a></li>
+        <li><a href="#">✉ contato@agroterra.com.br</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AGROTERRA LTDA — CNPJ 00.000.000/0001-00</span>
+    <div style="display:flex;gap:1.5rem">
+      <a href="#">PRIVACIDADE</a>
+      <a href="#">TERMOS</a>
+      <a href="#">COOKIES</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SIDE LABEL -->
+<div class="side-label">ESG 2025 ↗</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" id="promoBar">
+  <span>🌱 DESCONTO 15% PARA NOVOS PRODUTORES EM MAIO —</span>
+  <a href="#">SAIBA COMO</a>
+  <button class="close-promo" onclick="document.getElementById('promoBar').style.display='none'">✕</button>
+</div>
+
+<script>
+// ── STAR FIELD ──
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+canvas.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none';
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const stars = Array.from({length: 200}, () => ({
+  x: Math.random(), y: Math.random(),
+  r: Math.random() * 1.5 + 0.3,
+  speed: Math.random() * 0.0002 + 0.00005,
+  hue: [180, 200, 140, 260, 280][Math.floor(Math.random()*5)],
+  twinkle: Math.random() * Math.PI * 2
+}));
+
+function drawStars(t) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s => {
+    s.twinkle += 0.02;
+    const alpha = 0.3 + Math.sin(s.twinkle) * 0.3;
+    ctx.beginPath();
+    ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `hsla(${s.hue}, 80%, 80%, ${alpha})`;
+    ctx.fill();
+    s.y -= s.speed;
+    if (s.y < 0) { s.y = 1; s.x = Math.random(); }
+  });
+  requestAnimationFrame(drawStars);
+}
+requestAnimationFrame(drawStars);
+
+// ── SOUNDS ──
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ac;
+function getAC() { if (!ac) ac = new AudioCtx(); return ac; }
+
+function beep(freq=440, type='square', dur=0.08, vol=0.06) {
+  try {
+    const a = getAC();
+    const osc = a.createOscillator();
+    const gain = a.createGain();
+    osc.connect(gain); gain.connect(a.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, a.currentTime);
+    gain.gain.setValueAtTime(vol, a.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, a.currentTime + dur);
+    osc.start(); osc.stop(a.currentTime + dur);
+  } catch(e) {}
+}
+
+function chime(freqs=[440,550,660], type='sine', vol=0.05) {
+  freqs.forEach((f,i) => setTimeout(() => beep(f, type, 0.15, vol), i*80));
+}
+
+// hover sounds on all interactive elements
+document.querySelectorAll('a, button, .card, .feat, .metric-card, .tcard').forEach(el => {
+  el.addEventListener('mouseenter', () => beep(880, 'square', 0.04, 0.04));
+  el.addEventListener('click', () => chime([523,659,784], 'sine', 0.06));
+});
+
+// nav logo click
+document.querySelector('.logo').addEventListener('click', e => {
+  e.preventDefault();
+  chime([262,330,392,523], 'square', 0.07);
+});
+
+// card hover deeper tone
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mouseenter', () => beep(440, 'sawtooth', 0.06, 0.03));
+});
+
+// tractor passes — play sound
+setInterval(() => beep(120, 'sawtooth', 0.3, 0.04), 8000);
+
+// page load jingle
+setTimeout(() => chime([262,330,392,523,659], 'square', 0.07), 500);
+
+// ── SCORE COUNTER ──
+const scoreEl = document.querySelector('.score-num');
+if (scoreEl) {
+  let score = 0;
+  const target = 9847320;
+  const step = Math.ceil(target / 60);
+  const iv = setInterval(() => {
+    score = Math.min(score + step, target);
+    scoreEl.textContent = score.toLocaleString('pt-BR');
+    if (score >= target) clearInterval(iv);
+  }, 16);
+}
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+        beep(200 + Math.random()*400, 'sine', 0.05, 0.02);
+      }, i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+<div class="game-modal" id="gameModal">
+  <div class="game-box">
+    <h3>MINHOCA QUEST</h3>
+    <canvas id="snakeGame" width="320" height="320"></canvas>
+    <div class="game-info">
+      🍎 Pegue as maçãs | Pontos: <span id="score">0</span>
+    </div>
+    <button class="close-game" id="closeGame">FECHAR</button>
+  </div>
+</div>
+
+
+
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+
+const startBtn = document.getElementById('startJourneyBtn');
+const gameModal = document.getElementById('gameModal');
+const closeGame = document.getElementById('closeGame');
+const canvas = document.getElementById('snakeGame');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+
+let gameLoop = null;
+const box = 16;
+
+let snake;
+let direction;
+let food;
+let score;
+
+function resetGame(){
+  snake = [{x: 160, y: 160}];
+  direction = 'RIGHT';
+  score = 0;
+  scoreEl.textContent = '0';
+
+  food = {
+    x: Math.floor(Math.random() * 19) * box,
+    y: Math.floor(Math.random() * 19) * box
+  };
+}
+
+function draw(){
+  ctx.fillStyle = '#001018';
+  ctx.fillRect(0,0,320,320);
+
+  snake.forEach((part, index) => {
+    ctx.fillStyle = index === 0 ? '#00ff9f' : '#00ffff';
+    ctx.fillRect(part.x, part.y, box, box);
+  });
+
+  ctx.fillStyle = '#ff3355';
+  ctx.fillRect(food.x, food.y, box, box);
+
+  let headX = snake[0].x;
+  let headY = snake[0].y;
+
+  if(direction === 'RIGHT') headX += box;
+  if(direction === 'LEFT') headX -= box;
+  if(direction === 'UP') headY -= box;
+  if(direction === 'DOWN') headY += box;
+
+  if(headX === food.x && headY === food.y){
+    score++;
+    scoreEl.textContent = score;
+
+    food = {
+      x: Math.floor(Math.random() * 19) * box,
+      y: Math.floor(Math.random() * 19) * box
+    };
+  } else {
+    snake.pop();
+  }
+
+  const newHead = {x: headX, y: headY};
+
+  if(
+    headX < 0 || headY < 0 ||
+    headX >= 320 || headY >= 320 ||
+    snake.some(seg => seg.x === newHead.x && seg.y === newHead.y)
+  ){
+    alert('GAME OVER! Pontuação: ' + score);
+    resetGame();
+    return;
+  }
+
+  snake.unshift(newHead);
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowLeft' && direction !== 'RIGHT') direction = 'LEFT';
+  if(e.key === 'ArrowRight' && direction !== 'LEFT') direction = 'RIGHT';
+  if(e.key === 'ArrowUp' && direction !== 'DOWN') direction = 'UP';
+  if(e.key === 'ArrowDown' && direction !== 'UP') direction = 'DOWN';
+});
+
+resetGame();
+
+startBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  gameModal.classList.add('active');
+
+  if(!gameLoop){
+    gameLoop = setInterval(draw, 120);
+  }
+});
+
+closeGame.addEventListener('click', () => {
+  gameModal.classList.remove('active');
+});
+
+});
+</script>
+
+
+<div class="info-modal" id="infoModal">
+  <div class="info-box">
+    <h3 id="infoTitle">INFORMAÇÕES</h3>
+    <p id="infoText"></p>
+    <button class="close-info" id="closeInfo">FECHAR</button>
+  </div>
+</div>
+
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+
+const infoButtons = document.querySelectorAll('.card-btn');
+const infoModal = document.getElementById('infoModal');
+const infoText = document.getElementById('infoText');
+const closeInfo = document.getElementById('closeInfo');
+
+infoButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const text = btn.getAttribute('data-info') || 'Mais informações em breve.';
+    infoText.textContent = text;
+    infoModal.classList.add('active');
+  });
+});
+
+closeInfo.addEventListener('click', () => {
+  infoModal.classList.remove('active');
+});
+
+});
+</script>
+
+</body>
+
+</html>
